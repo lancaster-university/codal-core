@@ -98,8 +98,8 @@ enum PanicCode
     // Dereference of a NULL pointer through the ManagedType class,
     DEVICE_NULL_DEREFERENCE = 40,
 
-    // All on-board peripheral failures should report from the 50-59 range, but may be device
-    // specific
+    // All **on-board** peripheral device (e.g. accelerometer) failures should report from the 50-59
+    // range, but may be device specific.
     // DO NOT USE ANYTHING BETWEEN 50 AND 60 HERE - used by implementing boards/libraries
     DEVICE_PERIPHERAL_ERROR = 50,
 
@@ -109,8 +109,8 @@ enum PanicCode
     // CPU SDK faults
     DEVICE_CPU_SDK = 70,
 
-    // All on-chip (MCU) peripheral driver failures should report from the 80-89 range, but may be
-    // MCU specific.
+    // All **on-chip** peripheral (e.g. PWM) driver failures should report from the 80-89 range, but
+    // may be MCU specific.
     // DO NOT USE ANYTHING BETWEEN 80 AND 90 HERE - used by implementing MCU libraries
     DEVICE_MCU_PERIPHERAL_ERROR = 80,
 
