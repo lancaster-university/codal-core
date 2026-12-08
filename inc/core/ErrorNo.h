@@ -28,10 +28,11 @@ DEALINGS IN THE SOFTWARE.
 #include "CodalConfig.h"
 
 /**
-  * Error codes used in the codal device runtime.
-  * These may be returned from functions implemented in the codal device runtime.
-  */
-enum ErrorCode{
+ * Error codes used in the codal device runtime.
+ * These may be returned from functions implemented in the codal device runtime.
+ */
+enum ErrorCode
+{
 
     // No error occurred.
     DEVICE_OK = 0,
@@ -46,10 +47,12 @@ enum ErrorCode{
     DEVICE_CALIBRATION_IN_PROGRESS = -1003,
     DEVICE_CALIBRATION_REQUIRED = -1004,
 
-    // The requested operation could not be performed as the device has run out of some essential resource (e.g. allocated memory)
+    // The requested operation could not be performed as the device has run out of some essential
+    // resource (e.g. allocated memory)
     DEVICE_NO_RESOURCES = -1005,
 
-    // The requested operation could not be performed as some essential resource is busy (e.g. the display)
+    // The requested operation could not be performed as some essential resource is busy (e.g. the
+    // display)
     DEVICE_BUSY = -1006,
 
     // The requested operation was cancelled before it completed.
@@ -75,9 +78,10 @@ enum ErrorCode{
 };
 
 /**
-  * Error codes used in the codal device runtime.
-  */
-enum PanicCode{
+ * Error codes used in the codal device runtime.
+ */
+enum PanicCode
+{
     // PANIC Codes. These are not return codes, but are terminal conditions.
     // These induce a panic operation, where all code stops executing, and a panic state is
     // entered where the panic code is diplayed.
@@ -94,7 +98,8 @@ enum PanicCode{
     // Dereference of a NULL pointer through the ManagedType class,
     DEVICE_NULL_DEREFERENCE = 40,
 
-    // All ob-board peripheral failures should report from the 50-59 range, but may be device specific
+    // All **on-board** peripheral device (e.g. accelerometer) failures should report from the 50-59
+    // range, but may be device specific.
     // DO NOT USE ANYTHING BETWEEN 50 AND 60 HERE - used by implementing boards/libraries
     DEVICE_PERIPHERAL_ERROR = 50,
 
@@ -103,6 +108,11 @@ enum PanicCode{
 
     // CPU SDK faults
     DEVICE_CPU_SDK = 70,
+
+    // All **on-chip** peripheral (e.g. PWM) driver failures should report from the 80-89 range, but
+    // may be MCU specific.
+    // DO NOT USE ANYTHING BETWEEN 80 AND 90 HERE - used by implementing MCU libraries
+    DEVICE_MCU_PERIPHERAL_ERROR = 80,
 
     // hardware incorrect configuration
     DEVICE_HARDWARE_CONFIGURATION_ERROR = 90,
