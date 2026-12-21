@@ -163,6 +163,22 @@ DEALINGS IN THE SOFTWARE.
   #endif
 #endif
 
+// Set '1' to send DMESG() messages via RTT.
+// RTT uses the DMESG buffer as its own, so DEVICE_DMESG_BUFFER_SIZE also configures its size.
+// A debug probe reads the buffer from RAM while the device runs, no uart or pin used.
+#ifndef DMESG_RTT_DEBUG
+  #define DMESG_RTT_DEBUG                     0
+#else
+  // RTT cannot be used together with DMESG_SERIAL_DEBUG.
+  #if DMESG_RTT_DEBUG > 0 && DMESG_SERIAL_DEBUG > 0
+    #error "DMESG_RTT_DEBUG and DMESG_SERIAL_DEBUG are mutually exclusive."
+  #endif
+  // Automatically enable DMESG_ENABLE if DMESG_RTT_DEBUG is set
+  #if DMESG_RTT_DEBUG > 0 && !defined(DMESG_ENABLE)
+    #define DMESG_ENABLE                      1
+  #endif
+#endif
+
 #ifndef DMESG_ENABLE
 #define DMESG_ENABLE                          0
 #endif

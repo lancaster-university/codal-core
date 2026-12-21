@@ -30,6 +30,10 @@ DEALINGS IN THE SOFTWARE.
 #include "CodalCompat.h"
 #include "Timer.h"
 
+#if CONFIG_ENABLED(DMESG_RTT_DEBUG)
+#include "SEGGER_RTT.h"
+#endif
+
 CodalLogStore codalLogStore;
 static void (*dmesg_flush_fn)(void) = NULL;
 
@@ -42,6 +46,20 @@ static void logwriten(const char *msg, int l)
 {
     target_disable_irq();
 
+#if CONFIG_ENABLED(DMESG_RTT_DEBUG)
+    // RTT channel 0 to use codalLogStore.buffer as its ring buffer.
+    // Lib API cannot change the buffer of channel 0, so it is set here.
+    // Interrupts are off, so lib's API own lock is not needed.
+    static bool rttReady = false;
+    if (!rttReady)
+    {
+        SEGGER_RTT_Init();
+        _SEGGER_RTT.aUp[0].pBuffer = codalLogStore.buffer;
+        _SEGGER_RTT.aUp[0].SizeOfBuffer = sizeof(codalLogStore.buffer);
+        rttReady = true;
+    }
+    SEGGER_RTT_WriteWithOverwriteNoLock(0, msg, l);
+#else
     if (codalLogStore.ptr + l >= sizeof(codalLogStore.buffer))
     {
         *(uint32_t *)codalLogStore.buffer = 0x0a2e2e2e; // "...\n"
@@ -59,6 +77,7 @@ static void logwriten(const char *msg, int l)
         *dst++ = *msg++;
     *dst = 0;
     codalLogStore.ptr += l;
+#endif
 
     target_enable_irq();
 }

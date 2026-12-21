@@ -25,6 +25,15 @@ configure_file( "${CMAKE_CURRENT_SOURCE_DIR}/inc/core/codal_version.h.in" "${CMA
 RECURSIVE_FIND_DIR(INCLUDE_DIRS "./inc" "*.h")
 RECURSIVE_FIND_FILE(SOURCE_FILES "./source" "*.c??")
 
+# SEGGER RTT sources
+list(APPEND SOURCE_FILES
+    "third-party/segger-rtt/RTT/SEGGER_RTT.c"
+)
+list(APPEND INCLUDE_DIRS
+    "${CMAKE_CURRENT_SOURCE_DIR}/third-party/segger-rtt/RTT"
+    "${CMAKE_CURRENT_SOURCE_DIR}/third-party/segger-rtt/Config"
+)
+
 add_library(codal-core
     ${SOURCE_FILES}
 )
